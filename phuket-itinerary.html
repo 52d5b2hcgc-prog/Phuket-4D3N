@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phuket Itinerary | 23-26 May 2026</title>
+  <style>
+    :root {
+      --ink: #17211c;
+      --muted: #5c675f;
+      --paper: #fffaf2;
+      --line: #e8d9bf;
+      --sea: #137d83;
+      --coral: #d95f45;
+      --leaf: #597d54;
+      --sun: #f3b54a;
+      --soft: #f7ead8;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    .hero {
+      min-height: 78vh;
+      display: grid;
+      align-items: end;
+      padding: 28px;
+      color: white;
+      background:
+        linear-gradient(180deg, rgba(11, 32, 34, .12), rgba(9, 31, 31, .84)),
+        url("https://commons.wikimedia.org/wiki/Special:FilePath/Thalang%20Road%20in%20Old%20Phuket%20Town.jpg?width=1800") center/cover;
+    }
+
+    .hero-inner {
+      width: min(1080px, 100%);
+      margin: 0 auto;
+      padding-bottom: 20px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 12px;
+      border: 1px solid rgba(255, 255, 255, .34);
+      background: rgba(0, 0, 0, .18);
+      backdrop-filter: blur(8px);
+      font-size: 13px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 820px;
+      margin: 18px 0 14px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(44px, 8vw, 92px);
+      line-height: .92;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0;
+      font-size: clamp(17px, 2.4vw, 23px);
+      color: rgba(255, 255, 255, .9);
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: -38px auto 36px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .summary-item,
+    .day,
+    .list-panel {
+      background: var(--white);
+      border: 1px solid var(--line);
+      box-shadow: 0 16px 38px rgba(57, 40, 20, .08);
+    }
+
+    .summary-item {
+      min-height: 112px;
+      padding: 18px;
+      display: grid;
+      align-content: space-between;
+      border-radius: 8px;
+    }
+
+    .summary-item strong {
+      font-size: 15px;
+    }
+
+    .summary-item span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    main {
+      padding-bottom: 54px;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: end;
+      margin: 34px 0 16px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 42px);
+      line-height: 1;
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: 0;
+    }
+
+    .section-title p {
+      max-width: 440px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .days {
+      display: grid;
+      gap: 18px;
+    }
+
+    .day {
+      display: grid;
+      grid-template-columns: minmax(260px, .82fr) 1.18fr;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .day-image {
+      min-height: 330px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .day-content {
+      padding: 24px;
+    }
+
+    .date-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 10px;
+      color: white;
+      background: var(--sea);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .tone-coral { background: var(--coral); }
+    .tone-leaf { background: var(--leaf); }
+    .tone-sun { background: var(--sun); color: #33220b; }
+
+    h3 {
+      margin: 0 0 16px;
+      font-size: clamp(22px, 3vw, 31px);
+      letter-spacing: 0;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .timeline li {
+      display: grid;
+      grid-template-columns: 98px 1fr;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f1e5d2;
+    }
+
+    .timeline li:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .time {
+      color: var(--coral);
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .timeline b {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .timeline span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .list-panel {
+      padding: 18px;
+      border-radius: 8px;
+    }
+
+    .list-panel h4 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 7px 10px;
+      background: var(--soft);
+      border: 1px solid #ecd9bc;
+      border-radius: 999px;
+      color: #4b3b28;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .note-band {
+      margin-top: 22px;
+      padding: 18px 20px;
+      background: #e9f3f1;
+      border-left: 5px solid var(--sea);
+      color: #214540;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .credits {
+      margin: 28px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .credits a { color: var(--sea); }
+
+    @media (max-width: 860px) {
+      .summary,
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .day {
+        grid-template-columns: 1fr;
+      }
+
+      .day-image {
+        min-height: 245px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero {
+        min-height: 72vh;
+        padding: 20px;
+      }
+
+      .summary,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        display: block;
+      }
+
+      .section-title p {
+        margin-top: 8px;
+      }
+
+      .timeline li {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+    }
+
+    @media print {
+      .hero {
+        min-height: 420px;
+      }
+
+      .summary {
+        margin-top: 18px;
+      }
+
+      .day {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">普吉岛 · Phuket · 23-26 May 2026</div>
+      <h1>Old Town colors, beach day, night markets.</h1>
+      <p>A compact 4-day Phuket itinerary built from your notebook: easy buses, Old Town cafes, Karon or Patong beach, massage breaks, and one last airport run.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="summary" aria-label="Trip summary">
+      <div class="summary-item">
+        <strong>Hotel base</strong>
+        <span>Courtyard hotel, Phuket Town</span>
+      </div>
+      <div class="summary-item">
+        <strong>Transport style</strong>
+        <span>Route P2 / T8411, Phuket Smart Bus</span>
+      </div>
+      <div class="summary-item">
+        <strong>Best food window</strong>
+        <span>Night markets, Old Town restaurants, cafe hopping</span>
+      </div>
+      <div class="summary-item">
+        <strong>Trip mood</strong>
+        <span>Slow city walks, beach, massage, snacks</span>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>Day-by-day Plan</h2>
+        <p>Use this as the main travel flow. Times are based on your notes, with flexible cafe, restaurant, and massage choices added below.</p>
+      </div>
+
+      <div class="days">
+        <article class="day">
+          <div class="day-image" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Night%20Market,%20Phuket,%20Thailand,%204%20January%202022%20-%2001.jpg?width=1400')"></div>
+          <div class="day-content">
+            <div class="date-row">
+              <span class="badge">Day 1</span>
+              <span class="badge tone-coral">Sat 23 May</span>
+            </div>
+            <h3>Arrival, check-in, and Chillva Market</h3>
+            <ul class="timeline">
+              <li>
+                <div class="time">12:30-2:30</div>
+                <div><b>Airport window</b><span>Arrive, clear the airport, get SIM/cash/snacks if needed.</span></div>
+              </li>
+              <li>
+                <div class="time">3:30/4:00</div>
+                <div><b>Gate 8 transport</b><span>Take Route P2 / T8411 toward Phuket Bus Terminal 1.</span></div>
+              </li>
+              <li>
+                <div class="time">5:00</div>
+                <div><b>Check in</b><span>Courtyard hotel. Freshen up and keep the evening easy.</span></div>
+              </li>
+              <li>
+                <div class="time">Night</div>
+                <div><b>Chillva Market</b><span>Street food, small shopping, drinks, and a relaxed first-night wander.</span></div>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="day">
+          <div class="day-image" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Thalang%20Road%20in%20Old%20Phuket%20Town.jpg?width=1400')"></div>
+          <div class="day-content">
+            <div class="date-row">
+              <span class="badge">Day 2</span>
+              <span class="badge tone-leaf">Sun 24 May</span>
+            </div>
+            <h3>Old Town streets, cafes, shopping, Sunday market</h3>
+            <ul class="timeline">
+              <li>
+                <div class="time">Morning</div>
+                <div><b>Old Town walk</b><span>Thalang Road and Soi Romanee for colourful Sino-Portuguese buildings.</span></div>
+              </li>
+              <li>
+                <div class="time">Midday</div>
+                <div><b>Cafe stop</b><span>Pick Dou Brew, Graph, Canopus, Momus, or Torry ice cream.</span></div>
+              </li>
+              <li>
+                <div class="time">Afternoon</div>
+                <div><b>Shopping and reset</b><span>Big C Phuket / Central Festival, then massage.</span></div>
+              </li>
+              <li>
+                <div class="time">4:00-9:00</div>
+                <div><b>Sunday Night Market</b><span>Walk Phuket Old Town market, then dinner at Tu Kab Khao Restaurant.</span></div>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="day">
+          <div class="day-image" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Patong%20Beach%20in%20Phuket.jpg?width=1400')"></div>
+          <div class="day-content">
+            <div class="date-row">
+              <span class="badge">Day 3</span>
+              <span class="badge tone-sun">Mon 25 May</span>
+            </div>
+            <h3>Beach day: Karon or Patong</h3>
+            <ul class="timeline">
+              <li>
+                <div class="time">Morning</div>
+                <div><b>Bus Terminal start</b><span>From Phuket Bus Terminal, take the Smart Bus toward Karon Beach or Patong Beach.</span></div>
+              </li>
+              <li>
+                <div class="time">Late AM</div>
+                <div><b>Choose your beach</b><span>Patong for energy and jet ski options near Fame Patong; Karon for a wider beach and easier chill time.</span></div>
+              </li>
+              <li>
+                <div class="time">Lunch</div>
+                <div><b>Food options</b><span>Kiri Restaurant or No.6 Restaurant, depending on which beach area you choose.</span></div>
+              </li>
+              <li>
+                <div class="time">Afternoon</div>
+                <div><b>Jungceylon / Central Phuket</b><span>Shopping, cool air, snacks, then massage at Than Spa.</span></div>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="day">
+          <div class="day-image" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/The%20Big%20Buddha.jpg?width=1400')"></div>
+          <div class="day-content">
+            <div class="date-row">
+              <span class="badge">Day 4</span>
+              <span class="badge tone-coral">Tue 26 May</span>
+            </div>
+            <h3>Pack, bus to airport, flight home</h3>
+            <ul class="timeline">
+              <li>
+                <div class="time">Morning</div>
+                <div><b>Breakfast and checkout</b><span>Keep bags light and leave buffer for traffic or bus timing.</span></div>
+              </li>
+              <li>
+                <div class="time">10:30-11:00</div>
+                <div><b>Bus Terminal 1</b><span>Take bus T8411 to the airport.</span></div>
+              </li>
+              <li>
+                <div class="time">2:35</div>
+                <div><b>Flight</b><span>Airport departure. Aim to arrive early enough for check-in and security.</span></div>
+              </li>
+              <li>
+                <div class="time">Optional</div>
+                <div><b>Last quick stop</b><span>If timing allows, grab coffee or snacks near the hotel before the bus.</span></div>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>Pick Lists</h2>
+        <p>Choose based on mood and location that day, so the itinerary stays flexible.</p>
+      </div>
+
+      <div class="grid">
+        <div class="list-panel">
+          <h4>Cafes and sweets</h4>
+          <div class="chips">
+            <span class="chip">Dou Brew Coffee Craft</span>
+            <span class="chip">Graph</span>
+            <span class="chip">Canopus Coffee Roasters</span>
+            <span class="chip">Momus Coffee</span>
+            <span class="chip">Torry ice cream</span>
+          </div>
+        </div>
+
+        <div class="list-panel">
+          <h4>Restaurants</h4>
+          <div class="chips">
+            <span class="chip">Tu Kab Khao</span>
+            <span class="chip">One Chun Cafe</span>
+            <span class="chip">Day & Night of Phuket</span>
+            <span class="chip">Charm Dining Gallery</span>
+            <span class="chip">Khai Waan Restaurant</span>
+          </div>
+        </div>
+
+        <div class="list-panel">
+          <h4>Massage</h4>
+          <div class="chips">
+            <span class="chip">Than Spa</span>
+            <span class="chip">Pinewood</span>
+            <span class="chip">1st Thai Massage</span>
+            <span class="chip">Anda</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-band">
+        <b>Small travel reminder:</b> bus times and pickup gates can change. Reconfirm Route P2 / T8411 and Smart Bus timing on the travel day, especially for the airport return on 26 May.
+      </div>
+    </section>
+
+    <p class="credits">
+      Images via Wikimedia Commons:
+      <a href="https://commons.wikimedia.org/wiki/Category:Thalang_Road">Thalang Road</a>,
+      <a href="https://commons.wikimedia.org/wiki/Category:Night_in_Phuket">Night Market, Phuket</a>,
+      <a href="https://commons.wikimedia.org/wiki/File:Patong_Beach_in_Phuket.jpg">Patong Beach</a>,
+      <a href="https://commons.wikimedia.org/wiki/File:The_Big_Buddha.jpg">Big Buddha</a>.
+    </p>
+  </main>
+</body>
+</html>
